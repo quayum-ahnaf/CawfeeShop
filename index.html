@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roast & Co. | Luxury Specialty Coffee Roaster</title>
+  <meta name="description" content="Savor micro-lot coffee roasted to an absolute art form. Ethically sourced, small-batch roasted, and nitrogen sealed for immaculate freshness.">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0F0F10',
+            surface: '#161618',
+            accent: {
+              DEFAULT: '#C5A059',
+              bright: '#D4AF37',
+              hover: '#B3924E',
+            },
+            cream: '#F3F4F6',
+            slate: '#9CA3AF',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg text-cream font-sans selection:bg-accent selection:text-bg">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header id="navbar-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 glass-header">
+    <nav class="max-w-7xl mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="text-xl md:text-2xl font-serif font-semibold tracking-[0.2em] text-cream hover:text-accent transition-colors duration-300">
+        ROAST & CO.
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center space-x-10 text-xs tracking-[0.25em] font-medium text-slate">
+        <a href="#blends" class="hover:text-cream transition-colors duration-300">OUR BEANS</a>
+        <a href="#process" class="hover:text-cream transition-colors duration-300">THE PROCESS</a>
+        <a href="#faq" class="hover:text-cream transition-colors duration-300">FAQ</a>
+        <a href="#contact" class="hover:text-cream transition-colors duration-300">CONTACT</a>
+      </div>
+
+      <!-- Action Button (Desktop) -->
+      <div class="hidden md:block">
+        <a href="#contact" class="px-6 py-2.5 text-xs tracking-[0.2em] uppercase btn-amber-outline">
+          ORDER NOW
+        </a>
+      </div>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button id="mobile-menu-btn" class="md:hidden text-cream focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-header w-full border-t border-neutral-900 absolute top-full left-0 py-8 px-6 space-y-6 flex flex-col items-center">
+      <a href="#blends" class="text-sm tracking-[0.2em] text-slate hover:text-cream">OUR BEANS</a>
+      <a href="#process" class="text-sm tracking-[0.2em] text-slate hover:text-cream">THE PROCESS</a>
+      <a href="#faq" class="text-sm tracking-[0.2em] text-slate hover:text-cream">FAQ</a>
+      <a href="#contact" class="text-sm tracking-[0.2em] text-slate hover:text-cream">CONTACT</a>
+      <a href="#contact" class="px-8 py-3 text-xs tracking-[0.2em] uppercase btn-amber-outline w-full text-center">
+        ORDER NOW
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative min-h-screen flex items-center justify-center pt-24 pb-20 overflow-hidden">
+    <!-- Visual background gradient -->
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-900/60 via-bg to-bg"></div>
+    <!-- Soft accent aura glow -->
+    <div class="absolute top-[20%] left-[50%] -translate-x-[50%] w-[30rem] h-[30rem] rounded-full bg-accent/5 blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10 w-full text-center">
+      <div class="space-y-8 max-w-4xl mx-auto reveal">
+        <!-- Subtitle/Tag -->
+        <span class="inline-flex items-center text-xs tracking-[0.4em] uppercase text-accent font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent mr-3 pulse-badge"></span>
+          CRANIAL & SENSORY EXCELLENCE
+        </span>
+
+        <!-- Headline -->
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-light leading-[1.1] tracking-tight">
+          Coffee, Roasted to an <br class="hidden md:inline">
+          <span class="italic font-medium text-gradient-accent">Absolute Art Form.</span>
+        </h1>
+
+        <!-- Short Description -->
+        <p class="text-base md:text-lg text-slate max-w-2xl mx-auto font-light leading-relaxed">
+          Crafting ultra-premium micro-lots for those who appreciate immaculate complexity. Ethically sourced from volcanic heights, small-batch Loring convection roasted, and sealed under pressurized nitrogen.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
+          <a href="#blends" class="px-8 py-4 rounded-none text-xs tracking-[0.2em] uppercase btn-amber-solid w-full sm:w-auto">
+            EXPLORE BLENDS
+          </a>
+          <a href="#" id="watch-story-btn" class="px-8 py-4 rounded-none text-xs tracking-[0.2em] uppercase btn-ghost w-full sm:w-auto flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-4 h-4 text-accent"></i> WATCH OUR STORY
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Micro interactive bottom scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate opacity-40 hover:opacity-100 transition-opacity duration-300">
+      <span class="text-[0.6rem] tracking-[0.3em] uppercase">SCROLL</span>
+      <div class="w-[1px] h-10 bg-neutral-800 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1/2 bg-accent animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== "OUR BLENDS" SECTION ==================== -->
+  <section id="blends" class="py-24 md:py-32 bg-surface/30 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 reveal">
+        <div class="space-y-4">
+          <span class="text-xs tracking-[0.3em] uppercase text-accent font-semibold">THE ROASTERS ARCHIVE</span>
+          <h2 class="text-4xl md:text-5xl font-serif font-light">Signature Micro-Lots</h2>
+        </div>
+        <p class="text-slate text-sm max-w-md mt-4 md:mt-0 font-light leading-relaxed">
+          Each batch is strictly cataloged, numbered, and roasted to order. Available in limited quantities during seasonal harvests.
+        </p>
+      </div>
+
+      <!-- Coffee Bags Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        <!-- Blend Card 1 -->
+        <article class="glass-card p-6 md:p-8 flex flex-col justify-between product-card group relative reveal">
+          <div>
+            <!-- Custom Badge & Visual -->
+            <div class="flex justify-between items-center mb-8">
+              <span class="px-3 py-1 bg-neutral-900 border border-neutral-800 text-[0.65rem] tracking-[0.25em] uppercase text-accent font-medium">
+                SINGLE ORIGIN
+              </span>
+              <span class="text-[0.65rem] tracking-[0.2em] text-slate/60 uppercase">LOT NO. 402</span>
+            </div>
+            
+            <!-- Coffee Bag Product Mockup -->
+            <div class="aspect-[4/5] bg-neutral-900/40 border border-neutral-900/60 overflow-hidden flex items-center justify-center mb-8 relative p-6">
+              <img src="assets/yirgacheffe.png" alt="Ethiopian Yirgacheffe Coffee Bag Mockup" class="h-64 object-contain transition-transform duration-700 group-hover:scale-105">
+            </div>
+
+            <!-- Title & Info -->
+            <h3 class="text-2xl font-serif mb-2 group-hover:text-accent transition-colors duration-300">Ethiopian Yirgacheffe</h3>
+            <p class="text-xs tracking-[0.1em] text-slate mb-4">Gedeo Zone | 1,950m Altitude</p>
+            <p class="text-sm text-slate font-light leading-relaxed mb-8">
+              A vibrant cup with delicate notes of bergamot, jasmine tea, and a crisp lemon-drop acidity. Lightly roasted to optimize floral volatile compounds.
+            </p>
+          </div>
+
+          <!-- Price & Link -->
+          <div class="flex items-center justify-between pt-6 border-t border-neutral-900">
+            <div>
+              <span class="text-xs text-slate tracking-wider block">250G Whole Bean</span>
+              <span class="text-lg font-serif text-accent font-semibold">$28.00</span>
+            </div>
+            <a href="#contact" class="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-cream hover:text-accent font-semibold transition-colors duration-300">
+              ADD TO BAG
+              <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blend Card 2 -->
+        <article class="glass-card p-6 md:p-8 flex flex-col justify-between product-card group relative reveal delay-100">
+          <div>
+            <!-- Custom Badge & Visual -->
+            <div class="flex justify-between items-center mb-8">
+              <span class="px-3 py-1 bg-neutral-900 border border-neutral-800 text-[0.65rem] tracking-[0.25em] uppercase text-accent font-medium">
+                DARK ROAST
+              </span>
+              <span class="text-[0.65rem] tracking-[0.2em] text-slate/60 uppercase">LOT NO. 789</span>
+            </div>
+            
+            <!-- Coffee Bag Product Mockup -->
+            <div class="aspect-[4/5] bg-neutral-900/40 border border-neutral-900/60 overflow-hidden flex items-center justify-center mb-8 relative p-6">
+              <img src="assets/mandheling.png" alt="Sumatra Mandheling Coffee Bag Mockup" class="h-64 object-contain transition-transform duration-700 group-hover:scale-105">
+            </div>
+
+            <!-- Title & Info -->
+            <h3 class="text-2xl font-serif mb-2 group-hover:text-accent transition-colors duration-300">Sumatra Mandheling</h3>
+            <p class="text-xs tracking-[0.1em] text-slate mb-4">Lake Toba | 1,450m Altitude</p>
+            <p class="text-sm text-slate font-light leading-relaxed mb-8">
+              Deeply complex and full-bodied. Earthy notes of sweet cedar, rich dark cocoa, and a smooth, syrupy finish. Giling Basah processed.
+            </p>
+          </div>
+
+          <!-- Price & Link -->
+          <div class="flex items-center justify-between pt-6 border-t border-neutral-900">
+            <div>
+              <span class="text-xs text-slate tracking-wider block">250G Whole Bean</span>
+              <span class="text-lg font-serif text-accent font-semibold">$26.00</span>
+            </div>
+            <a href="#contact" class="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-cream hover:text-accent font-semibold transition-colors duration-300">
+              ADD TO BAG
+              <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blend Card 3 -->
+        <article class="glass-card p-6 md:p-8 flex flex-col justify-between product-card group relative reveal delay-200">
+          <div>
+            <!-- Custom Badge & Visual -->
+            <div class="flex justify-between items-center mb-8">
+              <span class="px-3 py-1 bg-neutral-900 border border-accent/20 text-[0.65rem] tracking-[0.25em] uppercase text-accent font-medium">
+                LIMITED BATCH
+              </span>
+              <span class="text-[0.65rem] tracking-[0.2em] text-slate/60 uppercase">LOT NO. 091</span>
+            </div>
+            
+            <!-- Coffee Bag Product Mockup -->
+            <div class="aspect-[4/5] bg-neutral-900/40 border border-neutral-900/60 overflow-hidden flex items-center justify-center mb-8 relative p-6">
+              <img src="assets/geisha.png" alt="Geisha Reserve Coffee Bag Mockup" class="h-64 object-contain transition-transform duration-700 group-hover:scale-105">
+            </div>
+
+            <!-- Title & Info -->
+            <h3 class="text-2xl font-serif mb-2 group-hover:text-accent transition-colors duration-300">Geisha Reserve</h3>
+            <p class="text-xs tracking-[0.1em] text-slate mb-4">Chiriquí, Panama | 2,100m Altitude</p>
+            <p class="text-sm text-slate font-light leading-relaxed mb-8">
+              The crown jewel of Arabica. An incredibly aromatic profile bursting with white orchid, sweet peach, orange blossom, and a silky tea-like body.
+            </p>
+          </div>
+
+          <!-- Price & Link -->
+          <div class="flex items-center justify-between pt-6 border-t border-neutral-900">
+            <div>
+              <span class="text-xs text-slate tracking-wider block">150G Collectible Box</span>
+              <span class="text-lg font-serif text-accent font-semibold">$65.00</span>
+            </div>
+            <a href="#contact" class="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-cream hover:text-accent font-semibold transition-colors duration-300">
+              ADD TO BAG
+              <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== "THE ROASTING PROCESS" SECTION ==================== -->
+  <section id="process" class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        
+        <!-- Left Side: Interactive Step Headers -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div class="space-y-4 mb-8">
+            <span class="text-xs tracking-[0.3em] uppercase text-accent font-semibold">FROM FARM TO CUP</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-light">The Roasting Art</h2>
+          </div>
+
+          <!-- Tabs Column -->
+          <div class="space-y-2">
+            <!-- Step Tab 1 -->
+            <button class="roast-tab active w-full text-left p-6 flex items-start gap-6" data-step="01">
+              <span class="font-serif text-2xl text-slate/40 group-hover:text-accent">01</span>
+              <div>
+                <h4 class="text-lg font-serif text-cream font-medium tracking-wide">Selection</h4>
+                <p class="text-xs text-slate mt-1 tracking-wider">Altitudes, grading, and zero-defect sorting</p>
+              </div>
+            </button>
+
+            <!-- Step Tab 2 -->
+            <button class="roast-tab w-full text-left p-6 flex items-start gap-6" data-step="02">
+              <span class="font-serif text-2xl text-slate/40">02</span>
+              <div>
+                <h4 class="text-lg font-serif text-cream font-medium tracking-wide">Convection Roasting</h4>
+                <p class="text-xs text-slate mt-1 tracking-wider">Small-batch thermal curves via Loring smart roasters</p>
+              </div>
+            </button>
+
+            <!-- Step Tab 3 -->
+            <button class="roast-tab w-full text-left p-6 flex items-start gap-6" data-step="03">
+              <span class="font-serif text-2xl text-slate/40">03</span>
+              <div>
+                <h4 class="text-lg font-serif text-cream font-medium tracking-wide">Nitrogen Sealing</h4>
+                <p class="text-xs text-slate mt-1 tracking-wider">Flushing oxygen for 6 months of absolute freshness</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Content Block & Image (Animated by JS) -->
+        <div class="lg:col-span-7 reveal delay-200">
+          <div class="glass-card p-6 md:p-10 relative overflow-hidden">
+            <div id="process-content-container" class="transition-all duration-300 ease-out space-y-8">
+              <!-- Header -->
+              <div class="flex justify-between items-center border-b border-neutral-900 pb-6">
+                <span id="step-indicator" class="text-xs tracking-[0.25em] text-accent font-semibold">01 / SOURCE</span>
+                <span class="text-[0.65rem] tracking-[0.15em] text-slate">ROAST & CO. STANDARDS</span>
+              </div>
+
+              <!-- Main Content Text -->
+              <div class="space-y-4">
+                <h3 id="process-title" class="text-3xl font-serif tracking-wide text-cream">Ethical & Precise Selection</h3>
+                <p id="process-desc" class="text-slate text-sm font-light leading-relaxed">
+                  We source only high-density, specialty-grade Arabica beans scoring 85+ points. Grown at high altitudes (1,500m - 2,200m) in mineral-rich volcanic soil, each cherry is hand-harvested by local farmers and strictly sorted to guarantee zero defects. We select beans with distinct cup profiles, ensuring transparency and fair-trade equity at every step.
+                </p>
+              </div>
+
+              <!-- Process illustration block (with zoom effect on load) -->
+              <div class="aspect-[16/9] w-full overflow-hidden bg-neutral-900 border border-neutral-900 relative">
+                <img id="process-image" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=800&auto=format&fit=crop" alt="Roast Process Step Illustration" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-80"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PREMIUM FAQ SECTION ==================== -->
+  <section id="faq" class="py-24 md:py-32 bg-surface/20 border-t border-neutral-950">
+    <div class="max-w-4xl mx-auto px-6">
+      
+      <!-- Section Header -->
+      <div class="text-center space-y-4 mb-20 reveal">
+        <span class="text-xs tracking-[0.3em] uppercase text-accent font-semibold">CONCIERGE INQUIRIES</span>
+        <h2 class="text-4xl md:text-5xl font-serif font-light">Frequently Asked</h2>
+      </div>
+
+      <!-- FAQ Container -->
+      <div class="space-y-4 reveal delay-100">
+        <!-- FAQ Item 1 -->
+        <div class="faq-item border-b border-neutral-800/60 pb-6">
+          <button class="faq-btn w-full flex items-center justify-between text-left py-4 focus:outline-none">
+            <span class="font-serif text-lg md:text-xl tracking-wide text-cream hover:text-accent transition-colors duration-300">
+              What makes specialty coffee different from commercial coffee?
+            </span>
+            <span class="faq-icon transform transition-transform duration-300 ml-4">
+              <i data-lucide="chevron-down" class="w-5 h-5 text-accent"></i>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p class="text-slate text-sm font-light leading-relaxed pt-2">
+              Specialty coffee is graded 80 points or above on a 100-point scale by certified Q-graders. It is grown in ideal microclimates, harvested meticulously by hand at peak ripeness, and sourced through transparent, fair-trade relationships that value sensory quality over mass-market volume.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="faq-item border-b border-neutral-800/60 pb-6">
+          <button class="faq-btn w-full flex items-center justify-between text-left py-4 focus:outline-none">
+            <span class="font-serif text-lg md:text-xl tracking-wide text-cream hover:text-accent transition-colors duration-300">
+              How do you recommend storing Roast & Co. beans?
+            </span>
+            <span class="faq-icon transform transition-transform duration-300 ml-4">
+              <i data-lucide="chevron-down" class="w-5 h-5 text-accent"></i>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p class="text-slate text-sm font-light leading-relaxed pt-2">
+              We recommend keeping your coffee in its original packaging. Our bags are equipped with a one-way degassing valve and an airtight zipper. Store them in a cool, dark place (like a pantry) away from direct sunlight, heat, and moisture. Never freeze or refrigerate your beans!
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="faq-item border-b border-neutral-800/60 pb-6">
+          <button class="faq-btn w-full flex items-center justify-between text-left py-4 focus:outline-none">
+            <span class="font-serif text-lg md:text-xl tracking-wide text-cream hover:text-accent transition-colors duration-300">
+              Do you offer pre-ground coffee or only whole beans?
+            </span>
+            <span class="faq-icon transform transition-transform duration-300 ml-4">
+              <i data-lucide="chevron-down" class="w-5 h-5 text-accent"></i>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p class="text-slate text-sm font-light leading-relaxed pt-2">
+              To preserve the intricate volatile aromatics, we ship all our micro-lots as whole beans. Coffee begins to oxidize within minutes of grinding. For the ultimate sensory experience, we recommend grinding fresh with a burr grinder right before brewing.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="faq-item border-b border-neutral-800/60 pb-6">
+          <button class="faq-btn w-full flex items-center justify-between text-left py-4 focus:outline-none">
+            <span class="font-serif text-lg md:text-xl tracking-wide text-cream hover:text-accent transition-colors duration-300">
+              What is your shipping and roasting schedule?
+            </span>
+            <span class="faq-icon transform transition-transform duration-300 ml-4">
+              <i data-lucide="chevron-down" class="w-5 h-5 text-accent"></i>
+            </span>
+          </button>
+          <div class="faq-content">
+            <p class="text-slate text-sm font-light leading-relaxed pt-2">
+              We roast every Tuesday and Thursday. Orders placed before midnight on Monday will roast on Tuesday and ship on Wednesday. All orders are shipped via express courier with real-time tracking, ensuring you receive your coffee at peak development.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOOKING / CONTACT SECTION ==================== -->
+  <section id="contact" class="py-24 md:py-32 relative bg-surface/40">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+        
+        <!-- Left Side: Copy/Concierge info -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div class="space-y-4">
+            <span class="text-xs tracking-[0.3em] uppercase text-accent font-semibold">TICKETS & TASTINGS</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-light">Request a Session</h2>
+          </div>
+          <p class="text-slate text-sm font-light leading-relaxed max-w-md">
+            Whether you are a cafe owner looking to partner, or an enthusiast seeking a private cupping session, our concierge service is ready to curate your experience.
+          </p>
+          
+          <div class="space-y-6 pt-6 text-sm text-slate">
+            <div class="flex items-center gap-4">
+              <i data-lucide="map-pin" class="w-5 h-5 text-accent"></i>
+              <span>854 Obsidian Ave, London, UK</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <i data-lucide="mail" class="w-5 h-5 text-accent"></i>
+              <span>concierge@roastandco.coffee</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <i data-lucide="phone" class="w-5 h-5 text-accent"></i>
+              <span>+44 20 7946 0958</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Clean form -->
+        <div class="lg:col-span-7 reveal delay-200">
+          <form id="contact-form" class="space-y-12">
+            
+            <!-- Input 1 -->
+            <div class="relative">
+              <input type="text" id="client-name" placeholder=" " class="contact-input" required>
+              <label for="client-name" class="contact-label absolute top-3 left-0 text-slate text-xs tracking-widest uppercase pointer-events-none">
+                Your Full Name *
+              </label>
+            </div>
+
+            <!-- Input 2 -->
+            <div class="relative">
+              <input type="email" id="client-email" placeholder=" " class="contact-input" required>
+              <label for="client-email" class="contact-label absolute top-3 left-0 text-slate text-xs tracking-widest uppercase pointer-events-none">
+                Email Address *
+              </label>
+            </div>
+
+            <!-- Input 3 -->
+            <div class="relative">
+              <textarea id="client-message" placeholder=" " rows="4" class="contact-input resize-none" required></textarea>
+              <label for="client-message" class="contact-label absolute top-3 left-0 text-slate text-xs tracking-widest uppercase pointer-events-none">
+                Tell us about your coffee interest *
+              </label>
+            </div>
+
+            <!-- Submit button -->
+            <div class="pt-4">
+              <button type="submit" class="w-full md:w-auto px-10 py-4 rounded-none text-xs tracking-[0.2em] uppercase btn-amber-solid">
+                SUBMIT REQUEST
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-12 border-t border-neutral-900/60 bg-bg text-slate">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-xs tracking-widest uppercase">
+      <div>
+        &copy; 2026 ROAST & CO. ALL RIGHTS RESERVED.
+      </div>
+      <div class="flex gap-8">
+        <a href="#" class="hover:text-accent transition-colors duration-300">Instagram</a>
+        <a href="#" class="hover:text-accent transition-colors duration-300">Vimeo</a>
+        <a href="#" class="hover:text-accent transition-colors duration-300">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PREMIUM STORY MODAL ==================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-bg/90 backdrop-blur-md p-4 modal-overlay">
+    <div class="w-full max-w-5xl bg-surface border border-neutral-800/80 rounded-none overflow-hidden relative modal-content shadow-2xl">
+      <!-- Modal Close Button -->
+      <button id="close-modal" class="absolute top-4 right-4 text-slate hover:text-cream z-10 transition-colors duration-300" aria-label="Close Modal">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Video Wrapper (16:9 ratio) -->
+      <div class="aspect-[16/9] w-full bg-neutral-950 flex flex-col items-center justify-center p-6 relative">
+        <!-- Mock Video Visuals: We use a placeholder image and a luxury media state -->
+        <video id="modal-video-player" class="absolute inset-0 w-full h-full object-cover" poster="https://images.unsplash.com/photo-1527960471264-93a877229d74?q=80&w=1200&auto=format&fit=crop" controls>
+          <!-- Using a high-quality free royalty coffee roast video loop -->
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-water-on-ground-coffee-34448-large.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <!-- Overlay if video doesn't play or is loaded -->
+        <div class="pointer-events-none absolute bottom-4 left-6 z-10 text-left space-y-1">
+          <p class="text-xs text-accent tracking-[0.2em] uppercase font-semibold">ROAST & CO. STORY</p>
+          <h4 class="text-lg font-serif text-cream">Coffee, Roasted to an Absolute Art Form</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-notification" class="fixed bottom-8 right-8 z-50 hidden glass-card border border-accent px-6 py-4 max-w-sm shadow-2xl flex items-start gap-4">
+    <div class="text-accent mt-0.5">
+      <i data-lucide="info" class="w-5 h-5"></i>
+    </div>
+    <div class="space-y-1">
+      <h5 class="text-xs font-semibold tracking-wider text-cream uppercase">Concierge Service</h5>
+      <p id="toast-message" class="text-xs text-slate leading-relaxed font-light">Your request has been successfully submitted.</p>
+    </div>
+  </div>
+
+  <!-- App.js script -->
+  <script src="app.js" defer></script>
+  <!-- Initialize Lucide Icons -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
